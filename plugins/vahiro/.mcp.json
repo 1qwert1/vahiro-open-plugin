@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vahiro": {
+      "type": "http",
+      "url": "https://vahiro.com/mcp"
+    }
+  }
+}

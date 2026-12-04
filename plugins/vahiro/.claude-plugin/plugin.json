@@ -1,0 +1,14 @@
+{
+  "name": "vahiro",
+  "version": "1.0.0",
+  "description": "Polish and EU law for the agent: acts in their editions over time, court decisions (SN, NSA/WSA, TK, common courts, KIO, UODO, CJEU) and tax and labour interpretations (KIS, ZUS, PIP), with citable articles, case numbers and dates.",
+  "author": {
+    "name": "ASTRAION sp. z o.o.",
+    "email": "kontakt@vahiro.com",
+    "url": "https://vahiro.com"
+  },
+  "homepage": "https://vahiro.com/vahiro-in-claude",
+  "repository": "https://github.com/1qwert1/vahiro-open-plugin",
+  "license": "MIT",
+  "keywords": ["law", "legal", "poland", "eu", "eur-lex", "court decisions", "tax", "gdpr", "mcp"]
+}

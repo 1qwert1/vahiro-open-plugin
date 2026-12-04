@@ -1,6 +1,6 @@
-# Vahiro for Cursor
+# Vahiro for Cursor and Claude Code
 
-[Vahiro](https://vahiro.com) connects Cursor's agent to the law of Poland and the European Union over MCP. The agent stops answering from memory: it searches the current provisions, court decisions and interpretations and gives the article, case number and date you can check.
+[Vahiro](https://vahiro.com) connects Cursor's agent and Claude Code to the law of Poland and the European Union over MCP. The agent stops answering from memory: it searches the current provisions, court decisions and interpretations and gives the article, case number and date you can check.
 
 ## What it covers
 
@@ -31,6 +31,17 @@ Full documentation: [vahiro.com/mcp-for-lawyers](https://vahiro.com/mcp-for-lawy
 3. Ask in the chat about a provision, a decision or a tax question. Texts are mostly in Polish, so asking in Polish gives the best results.
 
 The tools need a Vahiro account with a plan; the first 7 days cost 0 zł. Instead of signing in you may use a personal token from Settings → AI assistants, added to the server's entry as `"headers": { "Authorization": "Bearer <token>" }`.
+
+## Claude Code
+
+The same repository is a Claude Code plugin marketplace:
+
+```
+/plugin marketplace add 1qwert1/vahiro-open-plugin
+/plugin install vahiro@vahiro
+```
+
+Then run `/mcp`, choose `vahiro` and sign in: a Vahiro page opens, enter the code from the e-mail and press «Połącz». Without the plugin, one command adds the same server: `claude mcp add --transport http vahiro https://vahiro.com/mcp`.
 
 ## Support
 
