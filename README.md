@@ -1,0 +1,41 @@
+# Vahiro for Cursor
+
+[Vahiro](https://vahiro.com) connects Cursor's agent to the law of Poland and the European Union over MCP. The agent stops answering from memory: it searches the current provisions, court decisions and interpretations and gives the article, case number and date you can check.
+
+## What it covers
+
+- **Acts**: Dziennik Ustaw, Monitor Polski and EUR-Lex, in their editions over time (the wording on a past day included).
+- **Court decisions**: Supreme Court (SN), administrative courts (NSA, WSA), Constitutional Tribunal (TK), common courts, National Appeal Chamber (KIO), President of UODO under the GDPR, Court of Justice of the EU and General Court.
+- **Interpretations**: tax rulings of KIS and the Minister of Finance, ZUS, the Chief Labour Inspector (PIP).
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `find_acts_for_task` | Acts and articles that govern a situation told in everyday words |
+| `search` | Articles of acts, decisions and interpretations by words, name or number |
+| `get_act` | An act's outline or an article, in its current or past wording |
+| `get_judgment` | A court decision by id or case number |
+| `get_interpretation` | An interpretation by id or number |
+| `case_law_for_article` | Decisions that apply an article |
+| `legal_topics` | Topics with their acts and articles |
+| `saved_documents` | The reader's saved documents |
+| `save_document` | Saves a document to the reader's list, or removes it |
+
+Full documentation: [vahiro.com/mcp-for-lawyers](https://vahiro.com/mcp-for-lawyers).
+
+## Setup
+
+1. Install the plugin. It adds the remote MCP server `https://vahiro.com/mcp` (Streamable HTTP).
+2. Press the sign-in by the `vahiro` server in Cursor's MCP settings. A Vahiro page opens (OAuth 2.1): sign in, enter the code from the e-mail and press «Połącz».
+3. Ask in the chat about a provision, a decision or a tax question. Texts are mostly in Polish, so asking in Polish gives the best results.
+
+The tools need a Vahiro account with a plan; the first 7 days cost 0 zł. Instead of signing in you may use a personal token from Settings → AI assistants, added to the server's entry as `"headers": { "Authorization": "Bearer <token>" }`.
+
+## Support
+
+kontakt@vahiro.com · [Terms](https://vahiro.com/regulamin) · [Privacy](https://vahiro.com/polityka-prywatnosci)
+
+## License
+
+The plugin's files are under the MIT license. Access to Vahiro's data is governed by its terms.
