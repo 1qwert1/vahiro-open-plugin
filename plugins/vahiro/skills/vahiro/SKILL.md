@@ -1,0 +1,121 @@
+---
+name: vahiro
+description: Researches Polish and EU law with the Vahiro MCP tools - acts, court decisions, tax and ZUS interpretations. Use for any question of Polish law, taxes (PIT, CIT, VAT), ZUS or labour law.
+license: MIT
+---
+
+# Polish and EU law with Vahiro
+
+Vahiro is an MCP server (`https://vahiro.com/mcp`) holding the law of Poland and the EU:
+acts of the Dziennik Ustaw, Monitor Polski and EUR-Lex in their editions over time; decisions
+of the SN, NSA and WSA, TK, common courts, KIO, the President of UODO and the CJEU; and
+interpretations of KIS (tax), communes, ZUS and PIP. Its tools are `find_acts_for_task`,
+`search`, `get_act`, `get_judgment`, `get_interpretation`, `case_law_for_article`,
+`legal_topics`, `saved_documents` and `save_document`. Their parameters are in
+[references/tools.md](references/tools.md).
+
+## When to use it
+
+Use Vahiro, not memory or a web search, whenever the answer depends on Polish or EU law:
+taxes (PIT, CIT, VAT, PCC, local taxes), ZUS contributions and benefits, labour law, civil
+and family law, companies (KSH), public procurement, GDPR, administrative procedure, or a
+court decision or interpretation by its number. Law changes every year; an answer from memory
+may cite a repealed rate or a renumbered article.
+
+If the Vahiro tools are not available, say so and tell the user that the answer is not checked
+against the current law. Do not present an answer from memory as checked.
+
+## Workflow
+
+1. **Find the governing acts.** A situation told in everyday words (`sprzedaż mieszkania
+   poniżej wartości rynkowej`, `pożyczka od brata`, `umowa zlecenia ze studentem`) goes to
+   `find_acts_for_task` first. Its acts and articles are leads, not answers.
+2. **Search in the words of the statute, in Polish.** Translate the user's question into the
+   terms the act itself uses: `przychód z odpłatnego zbycia udziałów`, not `selling shares`;
+   `cena znacznie odbiega od wartości rynkowej`, not `sold cheaply`. Use `search` with
+   `class=law` and `jurisdiction=PL` for a Polish question (it keeps EU acts out).
+3. **Read the article.** Open it with `get_act` (`id: "PIT"`, `unit: "art. 30b"`),
+   or several at once with `units`. Cite only articles you have read this way.
+4. **Check the tax authority** (for tax, ZUS and labour questions): `search` with
+   `class=interpretation`, optionally `authorities=["kis"]` (or `zus`, `pip`) and
+   `sort=newest`. Each result says what it is about and whether the applicant was right.
+   Prefer recent ones and those about the same form of business (sp. z o.o., spółka cywilna,
+   sole trader). The provisions the interpretations explain lead to the governing article.
+5. **Check the courts:** `case_law_for_article` for the article (with `query` to narrow an
+   article applied in many kinds of cases), or `search` with `class=judgment` (for tax:
+   `courts=["nsa","wsa"]`). Read the decision's relevant part with `get_judgment` and `query`.
+6. **Answer** with the norm, the authority's position and the courts' view, each sourced.
+
+For "the latest" decisions or interpretations, search Vahiro with `sort=newest` or
+`date_from` instead of the web: they are there.
+
+## Reading the results
+
+- Ids from one tool's output are the input of the others (`work_id`, `unit`).
+- Copy the `cite:` line printed by an article rather than composing the act's name.
+- When `get_act` or `search` says an act has no such article, it is not there: an article
+  of the same number in another act is another provision.
+- `tekst ujednolicony` is the act in force with all amendments built in: the law as it reads
+  today (unofficial only because it is not the Dziennik Ustaw's text).
+- A card that says **WARNING** holds a text without later amendments: do not take it for the
+  law in force.
+- The card of a statute lists the regulations made under it by the empowering article. Amounts
+  and procedures a statute leaves to a regulation are read in that regulation.
+- Long texts come in parts: call again with the `offset` the tool gives.
+- A case number can belong to several courts: always give the court.
+
+## The law on a past day
+
+For an event in the past (a sale in 2023, a contract signed in 2021), pass `as_of` with that
+date to `get_act` and `search`. A Polish act read for a past day is its newest official text
+published by then; when the tool warns of amending acts in effect since, read what they
+changed before saying how the provision read on that day.
+
+## Searching well
+
+- Leave `mode` out at first (hybrid). Try `mode=text` for an exact term, `mode=semantic` when
+  the words are unknown and the first search found nothing to the point.
+- `search` with `act` (a code such as `PIT`, `KC`, `KP`, `pr.not.`, or an ELI such as
+  `DU/2004/1564`) finds the parts of one act by words only: if it finds nothing, use the act's
+  own wording.
+- Use `brief=true` when the context is small.
+- `legal_topics` lists prepared topics (`zachowek`, `wypowiedzenie-umowy-o-prace`) with their
+  acts and articles: a good start for common questions.
+- A call that fails because Vahiro is restarting can be repeated after 15 seconds.
+
+## Writing the answer
+
+- Answer in the user's language; quote the provision in Polish when its wording matters, with
+  a translation.
+- Cite each source precisely:
+  - an act: the article, title and identifier as the `cite:` line gives them (`art. 30b
+    ust. 1 ustawy z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych
+    (DU/1991/350)`);
+  - a decision: the court, date and case number (`NSA, 12 March 2025, II FSK 1234/22`);
+  - an interpretation: the authority, date and signature.
+- Link each document by its `in Vahiro:` link; `original:` is the publisher's page.
+- An interpretation binds only for its applicant: present it as the authority's position, not
+  as law.
+- Where a tax or a risk depends on facts (market value, a reason for the price, the cost of
+  acquisition, residence), say what it depends on rather than that it will happen.
+- Say which parts of the answer come from Vahiro's sources and which do not (general
+  knowledge, assumptions about facts).
+- For decisions with real consequences, recommend that the user confirm with a tax adviser
+  (doradca podatkowy) or a lawyer (adwokat, radca prawny).
+
+## Example
+
+User: "I sold shares in my sp. z o.o. below their market value. Does the tax office care?"
+
+1. `find_acts_for_task` with `task: "sprzedaż udziałów w spółce z o.o. poniżej wartości
+   rynkowej"`, `jurisdiction: "PL"` → the PIT act (and the CIT act, for a company selling).
+2. `get_act` with `id: "PIT"`, `units: ["art. 19 ust. 1", "art. 30b ust. 1"]`: the office
+   may set the income at market value when the price, without a valid reason, differs
+   significantly from it; the tax is 19 %.
+3. `search` with `query: "zbycie udziałów cena znacznie odbiega od wartości rynkowej"`,
+   `class: "interpretation"`, `authorities: ["kis"]`, `sort: "newest"`.
+4. `case_law_for_article` with `id: "PIT"`, `article: "art. 19"`,
+   `query: "udziały wartość rynkowa"`.
+5. Answer: the rule (the office may assess the market value when the price differs
+   significantly without a valid reason), what it depends on, the KIS position and the courts'
+   view, each with its citation and Vahiro link.

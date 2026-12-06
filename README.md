@@ -43,6 +43,14 @@ The same repository is a Claude Code plugin marketplace:
 
 Then run `/mcp`, choose `vahiro` and sign in: a Vahiro page opens, enter the code from the e-mail and press «Połącz». Without the plugin, one command adds the same server: `claude mcp add --transport http vahiro https://vahiro.com/mcp`.
 
+## The Vahiro skill
+
+[`plugins/vahiro/skills/vahiro`](plugins/vahiro/skills/vahiro/SKILL.md) is an [Agent Skill](https://agentskills.io): it tells the assistant when to reach for Vahiro (any question of Polish or EU law, taxes, ZUS, labour law) and how to work with it — find the acts, search in the statute's own words, read the article before citing it, check the tax authority and the courts, cite and link each source. The same skill works in Grok Build, Claude and ChatGPT; it needs the Vahiro MCP server connected.
+
+- **Grok Build and Claude Code**: the plugin above ships the skill, nothing more to do. Without the plugin, copy the folder `vahiro` to `~/.agents/skills/` (Grok Build, Codex) or `~/.claude/skills/` (Claude Code).
+- **Claude (claude.ai, desktop)**: download `vahiro-skill.zip` from [Releases](https://github.com/1qwert1/vahiro-open-plugin/releases), then Customize → Skills → **+** → Create skill → Upload a skill. Code execution must be on (Settings → Capabilities).
+- **ChatGPT**: on Business, Enterprise and Edu plans, Plugins → Skills → Add → Upload from your computer, with the same `vahiro-skill.zip`. On Plus and Free, which have no skills, paste the rule from [vahiro.com/vahiro-in-chatgpt](https://vahiro.com/vahiro-in-chatgpt) into Settings → Personalization → Custom instructions instead.
+
 ## Support
 
 kontakt@vahiro.com · [Terms](https://vahiro.com/regulamin) · [Privacy](https://vahiro.com/polityka-prywatnosci)
