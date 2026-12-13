@@ -1,8 +1,8 @@
 <img src="plugins/vahiro/assets/logo.svg" alt="Vahiro" width="64" height="64">
 
-# Vahiro for Grok Build and Claude Code
+# Vahiro for Grok Build, Claude Code, ChatGPT and Codex
 
-[Vahiro](https://vahiro.com) connects the agent of Grok Build (once Cursor) and Claude Code to the law of Poland and the European Union over MCP. The agent stops answering from memory: it searches the current provisions, court decisions and interpretations and gives the article, case number and date you can check.
+[Vahiro](https://vahiro.com) connects the agent of Grok Build (once Cursor), Claude Code, ChatGPT and OpenAI Codex to the law of Poland and the European Union over MCP. The agent stops answering from memory: it searches the current provisions, court decisions and interpretations and gives the article, case number and date you can check.
 
 ## What it covers
 
@@ -46,6 +46,26 @@ The same repository is a Claude Code plugin marketplace:
 ```
 
 Then run `/mcp`, choose `vahiro` and sign in: a Vahiro page opens, enter the code from the e-mail and press «Połącz». Without the plugin, one command adds the same server: `claude mcp add --transport http vahiro https://vahiro.com/mcp`.
+
+## ChatGPT and OpenAI Codex
+
+**ChatGPT** (chatgpt.com in a browser on a computer; Plus, Pro, Business, Enterprise or Edu; on Business an admin adds it): Plugins → Add → Add custom MCP server, name `Vahiro`, address `https://vahiro.com/mcp`, authentication OAuth, then Create as a plugin. A Vahiro page opens: sign in, enter the code from the e-mail and press «Połącz». In a chat, pick Vahiro from the tools menu. Step by step: [vahiro.com/vahiro-in-chatgpt](https://vahiro.com/vahiro-in-chatgpt). A custom GPT with Actions uses the same tools over [OpenAPI](https://vahiro.com/v1/tools/openapi.json).
+
+**Codex** (CLI):
+
+```
+codex mcp add vahiro --url https://vahiro.com/mcp
+codex mcp login vahiro
+```
+
+The login opens a Vahiro page (OAuth 2.1). The same server in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.vahiro]
+url = "https://vahiro.com/mcp"
+```
+
+Instead of signing in you may use a personal token from Settings → AI assistants: put it in an environment variable and add `bearer_token_env_var = "VAHIRO_TOKEN"` to the entry. For the skill, copy the folder `plugins/vahiro/skills/vahiro` to `~/.agents/skills/`.
 
 ## The Vahiro skill
 
