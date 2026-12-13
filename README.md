@@ -1,3 +1,5 @@
+<img src="plugins/vahiro/assets/logo.svg" alt="Vahiro" width="64" height="64">
+
 # Vahiro for Grok Build and Claude Code
 
 [Vahiro](https://vahiro.com) connects the agent of Grok Build (once Cursor) and Claude Code to the law of Poland and the European Union over MCP. The agent stops answering from memory: it searches the current provisions, court decisions and interpretations and gives the article, case number and date you can check.
@@ -5,8 +7,9 @@
 ## What it covers
 
 - **Acts**: Dziennik Ustaw, Monitor Polski and EUR-Lex, in their editions over time (the wording on a past day included).
-- **Court decisions**: Supreme Court (SN), administrative courts (NSA, WSA), Constitutional Tribunal (TK), common courts, National Appeal Chamber (KIO), President of UODO under the GDPR, Court of Justice of the EU and General Court.
+- **Court decisions**: Supreme Court (SN), administrative courts (NSA, WSA), Constitutional Tribunal (TK), common courts, National Appeal Chamber (KIO), President of UODO under the GDPR, Court of Justice of the EU and General Court, European Court of Human Rights (HUDOC: cases against Poland and key cases).
 - **Interpretations**: tax rulings of KIS and the Minister of Finance, ZUS, the Chief Labour Inspector (PIP).
+- **Guidance of EU bodies**: guidelines of the VAT Committee, EDPB, ESMA, EBA, ECB banking supervision and BEREC; the Q&A of the EBA Single Rulebook and of ESMA; opinions, statements, decisions, reports and draft technical standards (RTS, ITS) of the EBA and ESMA.
 
 ## Tools
 
@@ -19,6 +22,7 @@
 | `get_interpretation` | An interpretation by id or number |
 | `case_law_for_article` | Decisions that apply an article |
 | `legal_topics` | Topics with their acts and articles |
+| `traffic_offences` | Polish traffic fines and penalty points, read from the regulations in force |
 | `saved_documents` | The reader's saved documents |
 | `save_document` | Saves a document to the reader's list, or removes it |
 
@@ -28,7 +32,7 @@ Full documentation: [vahiro.com/mcp-for-lawyers](https://vahiro.com/mcp-for-lawy
 
 1. Install the plugin: in Grok Build open Customize, search `vahiro` and press Add under Marketplace, or choose Plugins → Add → From GitHub Repository and paste `https://github.com/1qwert1/vahiro-open-plugin`. It adds the remote MCP server `https://vahiro.com/mcp` (Streamable HTTP).
 2. Press Sign In by the Vahiro server under MCPs in Customize. A Vahiro page opens (OAuth 2.1): sign in, enter the code from the e-mail and press «Połącz».
-3. Ask in the chat about a provision, a decision or a tax question. Texts are mostly in Polish, so asking in Polish gives the best results.
+3. Ask in the chat about a provision, a decision or a tax question. Texts are in the language they are held in: ask in Polish for the Polish law, decisions and interpretations, EUR-Lex and the Court of Justice, and in English for the European Court of Human Rights and the guidance of EU bodies.
 
 The tools need a Vahiro account with a plan; the first 7 days cost 0 zł. Instead of signing in you may use a personal token from Settings → AI assistants, added to the server's entry as `"headers": { "Authorization": "Bearer <token>" }`.
 
