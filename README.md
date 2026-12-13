@@ -1,8 +1,8 @@
 <img src="plugins/vahiro/assets/logo.svg" alt="Vahiro" width="64" height="64">
 
-# Vahiro for Grok Build, Claude Code, ChatGPT and Codex
+# Vahiro for Grok Build, Claude Code, ChatGPT, Codex and Gemini
 
-[Vahiro](https://vahiro.com) connects the agent of Grok Build (once Cursor), Claude Code, ChatGPT and OpenAI Codex to the law of Poland and the European Union over MCP. The agent stops answering from memory: it searches the current provisions, court decisions and interpretations and gives the article, case number and date you can check.
+[Vahiro](https://vahiro.com) connects the agent of Grok Build (once Cursor), Claude Code, ChatGPT, OpenAI Codex and Gemini CLI to the law of Poland and the European Union over MCP. The agent stops answering from memory: it searches the current provisions, court decisions and interpretations and gives the article, case number and date you can check.
 
 ## What it covers
 
@@ -67,11 +67,35 @@ url = "https://vahiro.com/mcp"
 
 Instead of signing in you may use a personal token from Settings → AI assistants: put it in an environment variable and add `bearer_token_env_var = "VAHIRO_TOKEN"` to the entry. For the skill, copy the folder `plugins/vahiro/skills/vahiro` to `~/.agents/skills/`.
 
+## Gemini
+
+**Gemini CLI** — add the server for every folder, then sign in inside a session:
+
+```
+gemini mcp add --scope user --transport http vahiro https://vahiro.com/mcp
+```
+
+Run `gemini` and enter `/mcp auth vahiro`. A Vahiro page opens (OAuth 2.1): sign in, enter the code from the e-mail and press «Połącz»; `/mcp` then shows vahiro with its tools. The same server in `~/.gemini/settings.json` (or `.gemini/settings.json` in one project):
+
+```json
+{
+  "mcpServers": {
+    "vahiro": { "httpUrl": "https://vahiro.com/mcp" }
+  }
+}
+```
+
+Instead of signing in you may use a personal token from Settings → AI assistants: add `"headers": { "Authorization": "Bearer <token>" }` to the entry. For the skill, copy the folder `plugins/vahiro/skills/vahiro` to `~/.gemini/skills/` and check it with `/skills list`. Step by step: [vahiro.com/vahiro-in-gemini](https://vahiro.com/vahiro-in-gemini).
+
+**gemini.google.com** — Google offers custom apps for now only on a personal Google account, to those 18 or over, in the US, in English and with History on. On a computer: Settings → Connected Apps → under Custom apps, Add a custom app → the address `https://vahiro.com/mcp` → Next, then sign in on the Vahiro page. In a chat type `@` and choose Vahiro. In Gemini Enterprise the organisation's admin adds the server.
+
+Models of the Gemini API and Vertex AI use the same tools over [OpenAPI](https://vahiro.com/v1/tools/openapi.json).
+
 ## The Vahiro skill
 
-[`plugins/vahiro/skills/vahiro`](plugins/vahiro/skills/vahiro/SKILL.md) is an [Agent Skill](https://agentskills.io): it tells the assistant when to reach for Vahiro (any question of Polish or EU law, taxes, ZUS, labour law) and how to work with it — find the acts, search in the statute's own words, read the article before citing it, check the tax authority and the courts, cite and link each source. The same skill works in Grok Build, Claude and ChatGPT; it needs the Vahiro MCP server connected.
+[`plugins/vahiro/skills/vahiro`](plugins/vahiro/skills/vahiro/SKILL.md) is an [Agent Skill](https://agentskills.io): it tells the assistant when to reach for Vahiro (any question of Polish or EU law, taxes, ZUS, labour law) and how to work with it — find the acts, search in the statute's own words, read the article before citing it, check the tax authority and the courts, cite and link each source. The same skill works in Grok Build, Claude, ChatGPT, Codex and Gemini CLI; it needs the Vahiro MCP server connected.
 
-- **Grok Build and Claude Code**: the plugin above ships the skill, nothing more to do. Without the plugin, copy the folder `vahiro` to `~/.agents/skills/` (Grok Build, Codex) or `~/.claude/skills/` (Claude Code).
+- **Grok Build and Claude Code**: the plugin above ships the skill, nothing more to do. Without the plugin, copy the folder `vahiro` to `~/.agents/skills/` (Grok Build, Codex), `~/.claude/skills/` (Claude Code) or `~/.gemini/skills/` (Gemini CLI).
 - **Claude (claude.ai, desktop)**: download `vahiro-skill.zip` from [Releases](https://github.com/1qwert1/vahiro-open-plugin/releases), then Customize → Skills → **+** → Create skill → Upload a skill. Code execution must be on (Settings → Capabilities).
 - **ChatGPT**: on Business, Enterprise and Edu plans, Plugins → Skills → Add → Upload from your computer, with the same `vahiro-skill.zip`. On Plus and Free, which have no skills, paste the rule from [vahiro.com/vahiro-in-chatgpt](https://vahiro.com/vahiro-in-chatgpt) into Settings → Personalization → Custom instructions instead.
 
