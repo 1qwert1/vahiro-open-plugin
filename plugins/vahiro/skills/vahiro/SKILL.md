@@ -1,6 +1,6 @@
 ---
 name: vahiro
-description: Researches Polish and EU law with the Vahiro MCP tools - acts, court decisions, tax and ZUS interpretations. Use for any question of Polish law, taxes (PIT, CIT, VAT), ZUS or labour law.
+description: Researches Polish and EU law with the Vahiro MCP tools - acts, court decisions (Polish courts, the CJEU, the ECHR), tax and ZUS interpretations, guidance of EU bodies (EDPB, EBA, ESMA, ECB, BEREC, VAT Committee), traffic fines and points. Use for any question of Polish or EU law, taxes (PIT, CIT, VAT), ZUS, labour law, GDPR or EU financial regulation.
 license: MIT
 ---
 
@@ -8,18 +8,23 @@ license: MIT
 
 Vahiro is an MCP server (`https://vahiro.com/mcp`) holding the law of Poland and the EU:
 acts of the Dziennik Ustaw, Monitor Polski and EUR-Lex in their editions over time; decisions
-of the SN, NSA and WSA, TK, common courts, KIO, the President of UODO and the CJEU; and
-interpretations of KIS (tax), communes, ZUS and PIP. Its tools are `find_acts_for_task`,
-`search`, `get_act`, `get_judgment`, `get_interpretation`, `case_law_for_article`,
-`legal_topics`, `saved_documents` and `save_document`. Their parameters are in
+of the SN, NSA and WSA, TK, common courts, KIO, the President of UODO, the CJEU and the
+European Court of Human Rights (cases against Poland and key cases); interpretations of KIS
+(tax), communes, ZUS and PIP; and the guidance of EU bodies: guidelines of the VAT Committee,
+EDPB, ESMA, EBA, ECB Banking Supervision and BEREC, the Q&As of the EBA Single Rulebook and of
+ESMA, and opinions, statements, decisions, reports and draft technical standards of the EBA and
+ESMA. Its tools are `find_acts_for_task`, `search`, `get_act`, `get_judgment`,
+`get_interpretation`, `case_law_for_article`, `legal_topics`, `traffic_offences`,
+`saved_documents` and `save_document`. Their parameters are in
 [references/tools.md](references/tools.md).
 
 ## When to use it
 
 Use Vahiro, not memory or a web search, whenever the answer depends on Polish or EU law:
 taxes (PIT, CIT, VAT, PCC, local taxes), ZUS contributions and benefits, labour law, civil
-and family law, companies (KSH), public procurement, GDPR, administrative procedure, or a
-court decision or interpretation by its number. Law changes every year; an answer from memory
+and family law, companies (KSH), public procurement, GDPR, administrative procedure, banking
+and securities rules of the EU, human rights before the ECHR, road traffic fines and penalty
+points, or a court decision or interpretation by its number. Law changes every year; an answer from memory
 may cite a repealed rate or a renumbered article.
 
 If the Vahiro tools are not available, say so and tell the user that the answer is not checked
@@ -34,6 +39,10 @@ against the current law. Do not present an answer from memory as checked.
    terms the act itself uses: `przychód z odpłatnego zbycia udziałów`, not `selling shares`;
    `cena znacznie odbiega od wartości rynkowej`, not `sold cheaply`. Use `search` with
    `class=law` and `jurisdiction=PL` for a Polish question (it keeps EU acts out).
+   Texts are held in their own language: search the Polish law, Polish decisions and
+   interpretations, EUR-Lex and the CJEU in Polish, but the ECHR (`courts=["etpc"]`) and the
+   guidance of EU bodies (`authorities=["eba"]`, `esma`, `ecb`, `berec`, `vatc`; `edpb` is in
+   Polish where translated) in English.
 3. **Read the article.** Open it with `get_act` (`id: "PIT"`, `unit: "art. 30b"`),
    or several at once with `units`. Cite only articles you have read this way.
 4. **Check the tax authority** (for tax, ZUS and labour questions): `search` with
@@ -43,8 +52,12 @@ against the current law. Do not present an answer from memory as checked.
    sole trader). The provisions the interpretations explain lead to the governing article.
 5. **Check the courts:** `case_law_for_article` for the article (with `query` to narrow an
    article applied in many kinds of cases), or `search` with `class=judgment` (for tax:
-   `courts=["nsa","wsa"]`). Read the decision's relevant part with `get_judgment` and `query`.
-6. **Answer** with the norm, the authority's position and the courts' view, each sourced.
+   `courts=["nsa","wsa"]`, and `symbols` to keep one kind of case, such as `["611"]` for
+   taxes). Read the decision's relevant part with `get_judgment` and `query`.
+6. **Check the EU body** (for EU financial, data protection, telecoms or VAT rules): `search`
+   with `class=interpretation` and `authorities` (`eba`, `esma`, `ecb`, `berec`, `edpb`,
+   `vatc`), in English.
+7. **Answer** with the norm, the authority's position and the courts' view, each sourced.
 
 For "the latest" decisions or interpretations, search Vahiro with `sort=newest` or
 `date_from` instead of the web: they are there.
@@ -81,6 +94,9 @@ changed before saying how the provision read on that day.
 - Use `brief=true` when the context is small.
 - `legal_topics` lists prepared topics (`zachowek`, `wypowiedzenie-umowy-o-prace`) with their
   acts and articles: a good start for common questions.
+- `traffic_offences` gives the fine and penalty points for a road traffic offence, read from
+  the regulations in force, with the provision that punishes it: search it with the Polish
+  words of the regulation (`prędkości`, `telefonu`) or an article (`art. 92a`).
 - A call that fails because Vahiro is restarting can be repeated after 15 seconds.
 
 ## Writing the answer

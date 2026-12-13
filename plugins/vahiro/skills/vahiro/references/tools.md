@@ -21,15 +21,16 @@ Articles of acts, court decisions or interpretations.
 
 | Parameter | Meaning |
 | --- | --- |
-| `query` (required) | Words (Polish works best), an act's name (`kodeks pracy`) or a case number (`I SA/Gl 1219/25`) |
+| `query` (required) | Words in the language of the texts (Polish for the Polish law, decisions and interpretations, EUR-Lex and the CJEU; English for the ECHR and the guidance of EU bodies), an act's name (`kodeks pracy`) or a case number (`I SA/Gl 1219/25`) |
 | `class` | `law` (default), `judgment` or `interpretation` |
 | `mode` | `hybrid` by default; `text` (words only) or `semantic` (meaning only) |
 | `jurisdiction` | `PL` or `EU`; both by default |
 | `language` | `pl`, `en` |
 | `as_of` | The law as it stood on this day |
 | `in_force` | Leave out repealed acts (default `true`) |
-| `courts` | Any of `sn`, `nsa`, `wsa`, `tk`, `sa`, `so`, `sr`, `common` (sa+so+sr), `kio`, `uodo`, `tsue`, `sue` |
-| `authorities` | Any of `kis` (KIS and the Minister of Finance), `jst` (communes), `zus`, `pip` |
+| `courts` | Any of `sn`, `nsa`, `wsa`, `tk`, `sa`, `so`, `sr`, `common` (sa+so+sr), `kio`, `uodo`, `tsue`, `sue`, `etpc` (European Court of Human Rights, in English) |
+| `symbols` | Decisions of the NSA and WSA with these case symbols: a symbol (`6272` foreigners' residence, `658` an authority's silence) or a basic symbol for every symbol under it (`627`, `611` taxes) |
+| `authorities` | Any of `kis` (KIS and the Minister of Finance), `jst` (communes), `zus`, `pip`, and EU bodies: `vatc` (VAT Committee guidelines, English), `edpb` (EDPB guidelines and recommendations, Polish where translated), `esma` (guidelines, Q&As, opinions, statements, decisions, final reports), `eba` (guidelines, recommendations, Single Rulebook Q&As, opinions, decisions, draft technical standards), `ecb` (ECB Banking Supervision guides, English), `berec` (BEREC guidelines, English) |
 | `sort` | Decisions and interpretations: `relevance` (default), `newest`, `oldest` |
 | `date_from`, `date_to` | Decisions and interpretations dated within these days |
 | `limit`, `offset` | Results 1–20 (default 10); results to skip |
@@ -57,7 +58,7 @@ A court decision.
 | --- | --- |
 | `id` | The `work_id` from `search` or `case_law_for_article` |
 | `case_number` | Instead of `id`: `II FSK 1234/21` |
-| `court` | With `case_number`: a code (`nsa`, `wsa`, `sn`, `tk`, `sa`, `so`, `sr`, `kio`, `uodo`, `tsue`, `sue`) or words of its name or seat (`Gdańsk`) |
+| `court` | With `case_number`: a code (`nsa`, `wsa`, `sn`, `tk`, `sa`, `so`, `sr`, `kio`, `uodo`, `tsue`, `sue`, `etpc`) or words of its name or seat (`Gdańsk`) |
 | `unit` | A part to read from (`reasoning:5#6`) |
 | `query` | Words to find: the parts of the reasoning holding most of them, instead of the whole text |
 | `offset`, `max_chars` | Read on from a character; at most this many (default 20000) |
@@ -89,6 +90,17 @@ Decisions that apply an article, newest first.
 | Parameter | Meaning |
 | --- | --- |
 | `topic` | A topic from the list (`zachowek`, `wypowiedzenie-umowy-o-prace`); without it, the list of topics and of the acts searched by name |
+
+## traffic_offences
+
+The rows of the Polish tariff of mandates (table B, road traffic offences) and of the table of
+penalty points, read from the regulations in force: for each row the fine of a penalty notice
+or the points, the provision that punishes the offence and the rule of the road it breaks,
+with the acts the tables come from.
+
+| Parameter | |
+| --- | --- |
+| `query` | Polish words of the offence as the regulations write them (`prędkości`, `pieszemu przejściu`, `telefonu`), an article (`art. 92a`) or a code (`E 05`); without it, the parts of both tables |
 
 ## saved_documents and save_document
 

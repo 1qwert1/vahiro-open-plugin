@@ -1,8 +1,8 @@
 {
   "name": "vahiro",
   "displayName": "Vahiro",
-  "version": "1.1.0",
-  "description": "Polish and EU law for the agent: acts in their editions over time, court decisions (SN, NSA/WSA, TK, common courts, KIO, UODO, CJEU) and tax and labour interpretations (KIS, ZUS, PIP), with citable articles, case numbers and dates.",
+  "version": "1.2.0",
+  "description": "Polish and EU law for the agent: acts in their editions over time, court decisions (SN, NSA/WSA, TK, common courts, KIO, UODO, CJEU, ECHR), tax and labour interpretations (KIS, ZUS, PIP) and guidance of EU bodies (VAT Committee, EDPB, ESMA, EBA, ECB, BEREC), with citable articles, case numbers and dates.",
   "author": {
     "name": "ASTRAION sp. z o.o.",
     "email": "kontakt@vahiro.com",
@@ -11,6 +11,6 @@
   "homepage": "https://vahiro.com/vahiro-in-grok-build",
   "repository": "https://github.com/1qwert1/vahiro-open-plugin",
   "license": "MIT",
-  "keywords": ["law", "legal", "poland", "eu", "eur-lex", "court decisions", "tax", "gdpr", "mcp"],
+  "keywords": ["law", "legal", "poland", "eu", "eur-lex", "court decisions", "tax", "gdpr", "echr", "eba", "esma", "mcp"],
   "logo": "assets/logo.svg"
 }

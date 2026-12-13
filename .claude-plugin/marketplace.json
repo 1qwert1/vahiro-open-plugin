@@ -12,7 +12,7 @@
     {
       "name": "vahiro",
       "source": "./plugins/vahiro",
-      "description": "Polish and EU law, court decisions and tax and labour interpretations over MCP, with citable articles, case numbers and dates"
+      "description": "Polish and EU law, court decisions (Polish courts, CJEU, ECHR), tax and labour interpretations and guidance of EU bodies over MCP, with citable articles, case numbers and dates"
     }
   ]
 }
