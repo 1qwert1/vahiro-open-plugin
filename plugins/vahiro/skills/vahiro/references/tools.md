@@ -35,11 +35,12 @@ Articles of acts, court decisions or interpretations.
 | `date_from`, `date_to` | Decisions and interpretations dated within these days |
 | `limit`, `offset` | Results 1–20 (default 10); results to skip |
 | `brief` | `true` for snippets of 160 characters with ids only |
-| `act` | Search within one act only: its `work_id`, code (`PIT`, `pr.not.`) or ELI (`DU/2004/1564`); by words only, other filters ignored |
+| `act` | Search within one act only: its `work_id`, code (`PIT`, `pr.not.`) or ELI (`DU/2004/1564`); by words and by meaning; `class`, `mode` and the filters are ignored |
 
 ## get_act
 
-An act's card and outline, or its articles.
+An act's card and outline, or its articles. A unit marked `[wording to come into force later]`
+is not in force yet; with `as_of` set to a later day, it is read as it will stand on that day.
 
 | Parameter | Meaning |
 | --- | --- |
@@ -83,6 +84,21 @@ Decisions that apply an article, newest first.
 | `article` | `art. 220`, `art. 220 § 3`; the whole act without it |
 | `courts` | As in `search` |
 | `query` | Only decisions holding these words (`udziały wartość rynkowa`) |
+| `limit`, `offset` | Decisions 1–20 (default 10); results to skip |
+
+## citing_decisions
+
+Decisions whose text names a decision by its case number, newest first, with the words around
+the number. A citation may be marked `reviews` (the number stands in the operative part),
+`disputed` (words of a departure or of a different view near it) or `followed` (words of
+sharing the view or of settled case law).
+
+| Parameter | Meaning |
+| --- | --- |
+| `id` | The `work_id` of the decision cited |
+| `case_number` | Instead of `id`: `III CZP 12/20`, `C-753/22`; Vahiro need not hold the decision itself |
+| `stance` | Only citations marked `disputed`, `followed` or `reviews` |
+| `courts` | Citing decisions of these courts only, as in `search` |
 | `limit`, `offset` | Decisions 1–20 (default 10); results to skip |
 
 ## legal_topics

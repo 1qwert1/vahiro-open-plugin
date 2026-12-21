@@ -14,8 +14,8 @@ European Court of Human Rights (cases against Poland and key cases); interpretat
 EDPB, ESMA, EBA, ECB Banking Supervision and BEREC, the Q&As of the EBA Single Rulebook and of
 ESMA, and opinions, statements, decisions, reports and draft technical standards of the EBA and
 ESMA. Its tools are `find_acts_for_task`, `search`, `get_act`, `get_judgment`,
-`get_interpretation`, `case_law_for_article`, `legal_topics`, `traffic_offences`,
-`saved_documents` and `save_document`. Their parameters are in
+`get_interpretation`, `case_law_for_article`, `citing_decisions`, `legal_topics`,
+`traffic_offences`, `saved_documents` and `save_document`. Their parameters are in
 [references/tools.md](references/tools.md).
 
 ## When to use it
@@ -53,7 +53,10 @@ against the current law. Do not present an answer from memory as checked.
 5. **Check the courts:** `case_law_for_article` for the article (with `query` to narrow an
    article applied in many kinds of cases), or `search` with `class=judgment` (for tax:
    `courts=["nsa","wsa"]`, and `symbols` to keep one kind of case, such as `["611"]` for
-   taxes). Read the decision's relevant part with `get_judgment` and `query`.
+   taxes). Read the decision's relevant part with `get_judgment` and `query`. Before relying
+   on a decision, see with `citing_decisions` whether later ones follow it, depart from it or
+   reviewed it. Its marks are read from set phrases: read the words it shows. When it says its
+   index is still being filled, finding nothing does not mean that nothing cites the decision.
 6. **Check the EU body** (for EU financial, data protection, telecoms or VAT rules): `search`
    with `class=interpretation` and `authorities` (`eba`, `esma`, `ecb`, `berec`, `edpb`,
    `vatc`), in English.
@@ -70,6 +73,9 @@ For "the latest" decisions or interpretations, search Vahiro with `sort=newest` 
   of the same number in another act is another provision.
 - `tekst ujednolicony` is the act in force with all amendments built in: the law as it reads
   today (unofficial only because it is not the Dziennik Ustaw's text).
+- A text marked `[wording to come into force later]` is not the law yet. Do not present it as
+  in force: say from what day it applies (a note by it or by the article before it gives the
+  day) and, where there is one, what the wording in force says until then.
 - A card that says **WARNING** holds a text without later amendments: do not take it for the
   law in force.
 - The card of a statute lists the regulations made under it by the empowering article. Amounts
@@ -89,8 +95,8 @@ changed before saying how the provision read on that day.
 - Leave `mode` out at first (hybrid). Try `mode=text` for an exact term, `mode=semantic` when
   the words are unknown and the first search found nothing to the point.
 - `search` with `act` (a code such as `PIT`, `KC`, `KP`, `pr.not.`, or an ELI such as
-  `DU/2004/1564`) finds the parts of one act by words only: if it finds nothing, use the act's
-  own wording.
+  `DU/2004/1564`) finds the parts of one act holding the query's words, in any of their forms,
+  and those nearest to it by meaning: if nothing is to the point, use the act's own wording.
 - Use `brief=true` when the context is small.
 - `legal_topics` lists prepared topics (`zachowek`, `wypowiedzenie-umowy-o-prace`) with their
   acts and articles: a good start for common questions.

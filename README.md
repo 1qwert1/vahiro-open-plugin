@@ -17,10 +17,11 @@
 | --- | --- |
 | `find_acts_for_task` | Acts and articles that govern a situation told in everyday words |
 | `search` | Articles of acts, decisions and interpretations by words, name or number |
-| `get_act` | An act's outline or an article, in its current or past wording |
+| `get_act` | An act's outline or an article, in its current or past wording, with the changes still to come into force marked |
 | `get_judgment` | A court decision by id or case number |
 | `get_interpretation` | An interpretation by id or number |
 | `case_law_for_article` | Decisions that apply an article |
+| `citing_decisions` | Later decisions that cite a decision, and whether their words share its view or depart from it (new: earlier decisions are still being added to its index) |
 | `legal_topics` | Topics with their acts and articles |
 | `traffic_offences` | Polish traffic fines and penalty points, read from the regulations in force |
 | `saved_documents` | The reader's saved documents |
