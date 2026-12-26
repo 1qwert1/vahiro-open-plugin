@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "vahiro",
+  "displayName": "Vahiro",
+  "version": "1.3.3",
+  "description": "Search Polish and EU law, court decisions and tax interpretations from official sources, with articles, case numbers and dates you can cite.",
+  "logo": "assets/logo-padded.svg",
+  "suggestedPrompts": [
+    "Czy sprzedaż mieszkania przed upływem 5 lat od zakupu jest opodatkowana PIT?",
+    "Jak NSA ocenia w ostatnich wyrokach art. 15 ust. 1 ustawy o CIT?",
+    "What do the EDPB guidelines say about consent under the GDPR?"
+  ],
+  "author": {
+    "name": "ASTRAION sp. z o.o.",
+    "email": "kontakt@vahiro.com",
+    "url": "https://vahiro.com"
+  },
+  "homepage": "https://vahiro.com/mcp-for-lawyers",
+  "repository": "https://github.com/1qwert1/vahiro-open-plugin",
+  "license": "MIT",
+  "keywords": ["law", "legal", "poland", "eu", "eur-lex", "court decisions", "tax", "gdpr", "mcp"]
+}

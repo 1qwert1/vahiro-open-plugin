@@ -94,6 +94,25 @@ Instead of signing in you may use a personal token from Settings → AI assistan
 
 Models of the Gemini API and Vertex AI use the same tools over [OpenAPI](https://vahiro.com/v1/tools/openapi.json).
 
+## Google Antigravity
+
+The folder `plugins/vahiro` is an Antigravity plugin with the MCP server and the skill (Antigravity CLI took the place of Gemini CLI for most users in June 2026):
+
+```
+git clone https://github.com/1qwert1/vahiro-open-plugin
+agy plugin install ./vahiro-open-plugin/plugins/vahiro
+```
+
+Then run `agy`, open `/plugin`, expand vahiro under Installed and choose Sign in. A Vahiro page opens (OAuth 2.1): sign in, enter the code from the e-mail and press «Połącz». Without the plugin, add the server to Antigravity's `mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "vahiro": { "serverUrl": "https://vahiro.com/mcp" }
+  }
+}
+```
+
 ## The Vahiro skill
 
 [`plugins/vahiro/skills/vahiro`](plugins/vahiro/skills/vahiro/SKILL.md) is an [Agent Skill](https://agentskills.io): it tells the assistant when to reach for Vahiro (any question of Polish or EU law, taxes, ZUS, labour law) and how to work with it — find the acts, search in the statute's own words, read the article before citing it, check the tax authority and the courts, cite and link each source. The same skill works in Grok Build, Claude, ChatGPT, Codex and Gemini CLI; it needs the Vahiro MCP server connected.
