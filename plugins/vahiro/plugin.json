@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vahiro",
-  "version": "1.3.3",
-  "description": "Polish and EU law for the agent: acts in their editions over time, court decisions (SN, NSA/WSA, TK, common courts, KIO, UODO, CJEU, ECHR), tax and labour interpretations (KIS, ZUS, PIP) and guidance of EU bodies (VAT Committee, EDPB, ESMA, EBA, ECB, BEREC), with citable articles, case numbers and dates.",
+  "version": "1.4.0",
+  "description": "Polish and EU law for the agent: acts in their editions over time, court decisions (SN, NSA/WSA, TK, common courts, KIO, UODO, CJEU, ECHR), tax and labour interpretations (KIS, ZUS, PIP) and guidance of EU bodies (VAT Committee, EDPB, ESMA, EBA, ECB, BEREC), with citable articles, case numbers and dates; counts of NSA and WSA decisions by outcome.",
   "author": {
     "name": "ASTRAION sp. z o.o.",
     "email": "kontakt@vahiro.com",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Vahiro",
         "shortDescription": "Polish and EU law, court decisions and tax interpretations from official sources",
-        "longDescription": "Vahiro gives the agent the law of Poland and the European Union in its editions over time, Polish court decisions (SN, NSA/WSA, TK, common courts, KIO, UODO), the CJEU and the ECHR, tax and labour interpretations (KIS, ZUS, PIP) and guidance of EU bodies (VAT Committee, EDPB, ESMA, EBA, ECB, BEREC), with citable articles, case numbers and dates.",
+        "longDescription": "Vahiro gives the agent the law of Poland and the European Union in its editions over time, Polish court decisions (SN, NSA/WSA, TK, common courts, KIO, UODO), the CJEU and the ECHR, tax and labour interpretations (KIS, ZUS, PIP) and guidance of EU bodies (VAT Committee, EDPB, ESMA, EBA, ECB, BEREC), with citable articles, case numbers and dates. It also counts the decisions of the Polish administrative courts (NSA, WSA) by how they ended: by month, year, court or symbol of the case.",
         "developerName": "ASTRAION sp. z o.o.",
         "category": "Productivity",
         "capabilities": ["Read"],
@@ -26,7 +26,8 @@
         "termsOfServiceURL": "https://vahiro.com/regulamin",
         "defaultPrompt": [
           "Czy sprzedaż mieszkania przed upływem 5 lat od zakupu jest opodatkowana PIT?",
-          "Jak NSA ocenia w ostatnich wyrokach art. 15 ust. 1 ustawy o CIT?"
+          "Jak NSA ocenia w ostatnich wyrokach art. 15 ust. 1 ustawy o CIT?",
+          "Ile skarg na bezczynność w sprawach cudzoziemców WSA uwzględniły w 2026 roku?"
         ],
         "brandColor": "#17191c",
         "composerIcon": "./assets/icon.png",

@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "vahiro",
   "displayName": "Vahiro",
-  "version": "1.3.3",
-  "description": "Search Polish and EU law, court decisions and tax interpretations from official sources, with articles, case numbers and dates you can cite.",
+  "version": "1.4.0",
+  "description": "Search Polish and EU law, court decisions and tax interpretations from official sources, with articles, case numbers and dates you can cite, and count how cases end in the Polish administrative courts.",
   "logo": "assets/logo-padded.svg",
   "suggestedPrompts": [
     "Czy sprzedaż mieszkania przed upływem 5 lat od zakupu jest opodatkowana PIT?",

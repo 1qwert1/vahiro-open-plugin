@@ -13,6 +13,7 @@ Vahiro connects the agent to the law of Poland and the European Union over MCP. 
 - **Court decisions**: SN, NSA and WSA, TK, common courts, KIO, the President of UODO, the Court of Justice of the EU and the General Court, the European Court of Human Rights (cases against Poland and key cases).
 - **Interpretations**: KIS and the Minister of Finance, ZUS, the Chief Labour Inspector.
 - **Guidance of EU bodies**: VAT Committee, EDPB, ESMA, EBA, ECB banking supervision, BEREC.
+- **Statistics of the administrative courts**: decisions of NSA and WSA by outcome, period, court and symbol of the case.
 
 ## Tools
 
@@ -25,6 +26,7 @@ Vahiro connects the agent to the law of Poland and the European Union over MCP. 
 | `get_interpretation` | An interpretation by id or number |
 | `case_law_for_article` | Decisions that apply an article |
 | `citing_decisions` | Later decisions that cite a decision |
+| `count_decisions` | How many decisions of NSA and WSA there are and how they ended, by month, year, court or symbol of the case |
 | `legal_topics` | Topics with their acts and articles |
 | `traffic_offences` | Polish traffic fines and penalty points |
 | `saved_documents` | The reader's saved documents |

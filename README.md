@@ -10,6 +10,7 @@
 - **Court decisions**: Supreme Court (SN), administrative courts (NSA, WSA), Constitutional Tribunal (TK), common courts, National Appeal Chamber (KIO), President of UODO under the GDPR, Court of Justice of the EU and General Court, European Court of Human Rights (HUDOC: cases against Poland and key cases).
 - **Interpretations**: tax rulings of KIS and the Minister of Finance, ZUS, the Chief Labour Inspector (PIP).
 - **Guidance of EU bodies**: guidelines of the VAT Committee, EDPB, ESMA, EBA, ECB banking supervision and BEREC; the Q&A of the EBA Single Rulebook and of ESMA; opinions, statements, decisions, reports and draft technical standards (RTS, ITS) of the EBA and ESMA.
+- **Statistics of the administrative courts**: the decisions of NSA and WSA counted by outcome, period, court and symbol of the case.
 
 ## Tools
 
@@ -17,11 +18,12 @@
 | --- | --- |
 | `find_acts_for_task` | Acts and articles that govern a situation told in everyday words |
 | `search` | Articles of acts, decisions and interpretations by words, name or number |
-| `get_act` | An act's outline or an article, in its current or past wording, with the changes still to come into force marked |
+| `get_act` | An act's outline or an article, in its current or past wording, with the changes still to come into force marked and the norms of other statutes that exclude the article or apply it accordingly |
 | `get_judgment` | A court decision by id or case number |
 | `get_interpretation` | An interpretation by id or number |
 | `case_law_for_article` | Decisions that apply an article |
-| `citing_decisions` | Later decisions that cite a decision, and whether their words share its view or depart from it (new: earlier decisions are still being added to its index) |
+| `citing_decisions` | Later decisions that cite a decision, and whether their words share its view or depart from it |
+| `count_decisions` | How many decisions of the administrative courts (NSA, WSA) there are and how they ended, by month, year, court or symbol of the case, with the share of complaints upheld and the decisions behind each number |
 | `legal_topics` | Topics with their acts and articles |
 | `traffic_offences` | Polish traffic fines and penalty points, read from the regulations in force |
 | `saved_documents` | The reader's saved documents |
@@ -115,7 +117,7 @@ Then run `agy`, open `/plugin`, expand vahiro under Installed and choose Sign in
 
 ## The Vahiro skill
 
-[`plugins/vahiro/skills/vahiro`](plugins/vahiro/skills/vahiro/SKILL.md) is an [Agent Skill](https://agentskills.io): it tells the assistant when to reach for Vahiro (any question of Polish or EU law, taxes, ZUS, labour law) and how to work with it — find the acts, search in the statute's own words, read the article before citing it, check the tax authority and the courts, cite and link each source. The same skill works in Grok Build, Claude, ChatGPT, Codex and Gemini CLI; it needs the Vahiro MCP server connected.
+[`plugins/vahiro/skills/vahiro`](plugins/vahiro/skills/vahiro/SKILL.md) is an [Agent Skill](https://agentskills.io): it tells the assistant when to reach for Vahiro (any question of Polish or EU law, taxes, ZUS, labour law) and how to work with it — find the acts, search in the statute's own words, read the article before citing it, check the tax authority and the courts, count decisions with the tool made for it rather than from a list, cite and link each source. The same skill works in Grok Build, Claude, ChatGPT, Codex and Gemini CLI; it needs the Vahiro MCP server connected.
 
 - **Grok Build and Claude Code**: the plugin above ships the skill, nothing more to do. Without the plugin, copy the folder `vahiro` to `~/.agents/skills/` (Grok Build, Codex), `~/.claude/skills/` (Claude Code) or `~/.gemini/skills/` (Gemini CLI).
 - **Claude (claude.ai, desktop)**: download `vahiro-skill.zip` from [Releases](https://github.com/1qwert1/vahiro-open-plugin/releases), then Customize → Skills → **+** → Create skill → Upload a skill. Code execution must be on (Settings → Capabilities).

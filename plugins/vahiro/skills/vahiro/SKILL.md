@@ -1,6 +1,6 @@
 ---
 name: vahiro
-description: Researches Polish and EU law with the Vahiro MCP tools - acts, court decisions (Polish courts, the CJEU, the ECHR), tax and ZUS interpretations, guidance of EU bodies (EDPB, EBA, ESMA, ECB, BEREC, VAT Committee), traffic fines and points. Use for any question of Polish or EU law, taxes (PIT, CIT, VAT), ZUS, labour law, GDPR or EU financial regulation.
+description: Researches Polish and EU law with the Vahiro MCP tools - acts, court decisions (Polish courts, the CJEU, the ECHR), tax and ZUS interpretations, guidance of EU bodies (EDPB, EBA, ESMA, ECB, BEREC, VAT Committee), traffic fines and points, counts of NSA and WSA decisions by outcome. Use for any question of Polish or EU law, taxes (PIT, CIT, VAT), ZUS, labour law, GDPR or EU financial regulation, and for how often complaints win in the Polish administrative courts.
 license: MIT
 ---
 
@@ -14,9 +14,9 @@ European Court of Human Rights (cases against Poland and key cases); interpretat
 EDPB, ESMA, EBA, ECB Banking Supervision and BEREC, the Q&As of the EBA Single Rulebook and of
 ESMA, and opinions, statements, decisions, reports and draft technical standards of the EBA and
 ESMA. Its tools are `find_acts_for_task`, `search`, `get_act`, `get_judgment`,
-`get_interpretation`, `case_law_for_article`, `citing_decisions`, `legal_topics`,
-`traffic_offences`, `saved_documents` and `save_document`. Their parameters are in
-[references/tools.md](references/tools.md).
+`get_interpretation`, `case_law_for_article`, `citing_decisions`, `count_decisions`,
+`legal_topics`, `traffic_offences`, `saved_documents` and `save_document`. Their parameters
+are in [references/tools.md](references/tools.md).
 
 ## When to use it
 
@@ -24,8 +24,9 @@ Use Vahiro, not memory or a web search, whenever the answer depends on Polish or
 taxes (PIT, CIT, VAT, PCC, local taxes), ZUS contributions and benefits, labour law, civil
 and family law, companies (KSH), public procurement, GDPR, administrative procedure, banking
 and securities rules of the EU, human rights before the ECHR, road traffic fines and penalty
-points, or a court decision or interpretation by its number. Law changes every year; an answer from memory
-may cite a repealed rate or a renumbered article.
+points, a court decision or interpretation by its number, or how many cases the administrative
+courts decide and how they end. Law changes every year; an answer from memory may cite a
+repealed rate or a renumbered article.
 
 If the Vahiro tools are not available, say so and tell the user that the answer is not checked
 against the current law. Do not present an answer from memory as checked.
@@ -55,8 +56,7 @@ against the current law. Do not present an answer from memory as checked.
    `courts=["nsa","wsa"]`, and `symbols` to keep one kind of case, such as `["611"]` for
    taxes). Read the decision's relevant part with `get_judgment` and `query`. Before relying
    on a decision, see with `citing_decisions` whether later ones follow it, depart from it or
-   reviewed it. Its marks are read from set phrases: read the words it shows. When it says its
-   index is still being filled, finding nothing does not mean that nothing cites the decision.
+   reviewed it. Its marks are read from set phrases: read the words it shows.
 6. **Check the EU body** (for EU financial, data protection, telecoms or VAT rules): `search`
    with `class=interpretation` and `authorities` (`eba`, `esma`, `ecb`, `berec`, `edpb`,
    `vatc`), in English.
@@ -64,6 +64,24 @@ against the current law. Do not present an answer from memory as checked.
 
 For "the latest" decisions or interpretations, search Vahiro with `sort=newest` or
 `date_from` instead of the web: they are there.
+
+## How many, what share, how it changes
+
+A question of numbers ("how many", "what are the chances", "is it growing") about the Polish
+administrative courts goes to `count_decisions`, by the symbol of the case: `6272` residence of
+foreigners, `6337` their work permits, `611` taxes, `658` inaction.
+
+- Never count from the lists of `search` or `case_law_for_article`. `search` gives the most
+  relevant decisions, `case_law_for_article` only those that cite the act: most orders that
+  reject a complaint on formal grounds, and decisions published without reasons, are missing.
+- Give both shares and say what each is of: upheld among the complaints decided on the merits,
+  and among all that ended, those rejected unexamined or discontinued included.
+- "Upheld" includes complaints upheld in part. In a case of inaction it means that the court
+  found inaction or delay or set a term, not that the permit or decision was granted.
+- Pass on what the tool says is left out, above all that the last months are still being
+  published.
+- `list=true` with an `outcome` gives the decisions behind a number, to check or to cite them.
+- Only NSA and WSA are counted. For the other courts say that Vahiro has no counts.
 
 ## Reading the results
 
@@ -80,6 +98,8 @@ For "the latest" decisions or interpretations, search Vahiro with `sort=newest` 
   law in force.
 - The card of a statute lists the regulations made under it by the empowering article. Amounts
   and procedures a statute leaves to a regulation are read in that regulation.
+- Under an article `get_act` names the norms of other statutes that exclude it or apply it
+  accordingly (`odpowiednio`): read those that touch the case. `references=true` gives them all.
 - Long texts come in parts: call again with the `offset` the tool gives.
 - A case number can belong to several courts: always give the court.
 

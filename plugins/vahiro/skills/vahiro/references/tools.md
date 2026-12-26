@@ -49,6 +49,7 @@ is not in force yet; with `as_of` set to a later day, it is read as it will stan
 | `unit` | `art. 5`, `art. 5 ust. 2`, `§ 3`, `załącznik 1`, a `unit` path from `search`, or `all`; without it, the card and outline |
 | `units` | Up to 12 parts at once: `["art. 6", "art. 7 ust. 1"]` |
 | `as_of` | The edition valid on this day; the current one by default |
+| `references` | `true`: instead of the text, all the norms of other statutes in force that exclude the article of `unit` or apply it accordingly; without `unit`, those on the whole act |
 | `offset`, `max_chars` | Read on from a character; at most this many (default 20000) |
 
 ## get_judgment
@@ -100,6 +101,25 @@ sharing the view or of settled case law).
 | `stance` | Only citations marked `disputed`, `followed` or `reviews` |
 | `courts` | Citing decisions of these courts only, as in `search` |
 | `limit`, `offset` | Decisions 1–20 (default 10); results to skip |
+
+## count_decisions
+
+How many decisions of the Polish administrative courts (NSA, WSA) there are and how they ended:
+a table for WSA and one for NSA, with the share of complaints upheld (NSA: of WSA decisions set
+aside) among those decided on the merits and among all that ended, and what the numbers leave
+out. With `list` it gives the decisions behind the numbers. Other courts are not counted.
+
+| Parameter | Meaning |
+| --- | --- |
+| `symbols` | Symbols of the case, as in `search`: `["6272"]`, `["627", "6337"]`; every case without it |
+| `courts` | `nsa`, `wsa`; both by default |
+| `seat` | One WSA by its city: `Warszawa`, `Wrocław` |
+| `date_from`, `date_to` | Days of the decisions; the last year by default |
+| `case_type` | `inaction` (inaction and delay, SAB), `complaint` (other complaints to a WSA, SA), `cassation` (OSK, FSK, GSK) or `interlocutory` (OZ, FZ, GZ) |
+| `group_by` | Rows of the tables: `month` (default, ten years at most), `year`, `court` or `symbol` |
+| `list` | `true` for the decisions instead of the tables, newest first |
+| `outcome` | With `list`, only those that ended so. WSA: `upheld`, `dismissed`, `rejected`, `discontinued`. NSA: `cassation_dismissed`, `set_aside`, `cassation_ended`, `appeal_dismissed`, `appeal_allowed`. Both: `procedural`, `unrecognised`, `missing` |
+| `limit`, `offset` | With `list`: decisions 1–20 (default 20); decisions to skip |
 
 ## legal_topics
 
