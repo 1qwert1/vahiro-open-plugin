@@ -54,6 +54,8 @@ Then run `/mcp`, choose `vahiro` and sign in: a Vahiro page opens, enter the cod
 
 **ChatGPT** (chatgpt.com in a browser on a computer; Plus, Pro, Business, Enterprise or Edu; on Business an admin adds it): Plugins → Add → Add custom MCP server, name `Vahiro`, address `https://vahiro.com/mcp`, authentication OAuth, then Create as a plugin. A Vahiro page opens: sign in, enter the code from the e-mail and press «Połącz». In a chat, pick Vahiro from the tools menu. Step by step: [vahiro.com/vahiro-in-chatgpt](https://vahiro.com/vahiro-in-chatgpt). A custom GPT with Actions uses the same tools over [OpenAPI](https://vahiro.com/v1/tools/openapi.json).
 
+**A new tool is missing in ChatGPT**: ChatGPT keeps the list of tools it read when you connected. Open Plugins → Vahiro, press Refresh, check that the tool is on the list and start a new chat. In a company workspace (Business, Enterprise, Edu) an admin does it; with "Use dynamic tools" off, the admin must publish the change as well. There is no need to remove Vahiro or to connect the account again.
+
 **ChatGPT from this repository** (the desktop app): Plugins → Add → Add a marketplace, paste `https://github.com/1qwert1/vahiro-open-plugin` in Source, leave Git ref and Sparse paths empty and press Add marketplace. The plugin `vahiro` then stands under Plugins → Personal.
 
 **Codex** (CLI):
